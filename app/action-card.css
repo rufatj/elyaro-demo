@@ -1,0 +1,123 @@
+/* Tədbir kartı — theme.css tokenləri. Həm əsas tətbiqdə, həm 3D paneldə. */
+.el-act { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; overflow-wrap: break-word; gap: var(--space-3); color: var(--text-strong); font-size: var(--font-size-sm); line-height: var(--line-height-body); text-align: left; white-space: normal; }
+.el-act__head h3 { margin: 0; font-size: var(--font-size-lg); }
+.el-act__head p { margin: 2px 0 0; color: var(--text-muted); }
+.el-act__marks { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.el-mark { display: inline-flex; align-items: center; gap: 6px; padding: 1px 10px; border-radius: var(--radius-pill); font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold); border: 1px solid transparent; white-space: nowrap; }
+.el-mark::before { content: ""; width: 9px; height: 9px; border-radius: 50%; }
+.el-mark--measured { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger-text); }
+.el-mark--measured::before { background: var(--color-danger-600); }
+.el-mark--guess { background: var(--warn-soft); border-color: var(--warn-border); color: var(--warn-text); }
+.el-mark--guess::before { background: var(--color-warning-500); }
+.el-mark--simulated { background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent-text); }
+.el-mark--simulated::before { background: var(--color-blue-600); }
+/* Beş addım: hər bölmə ayrıca kart, rəngi növünə görə — qırmızı ölçülüb, sarı fərziyyə, göy təklif, yaşıl yoxlama */
+.el-act { --step-color: var(--color-slate-400); --step-soft: rgba(148, 163, 184, 0.12); }
+.el-act__step { --step-color: var(--color-slate-400); --step-soft: rgba(148, 163, 184, 0.12); position: relative; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface-card-solid); box-shadow: var(--shadow-card); overflow: hidden; scroll-margin-top: 16px; padding: 0 18px 16px 24px; }
+.el-act__step--measured { --step-color: var(--color-danger-600); --step-soft: var(--danger-soft); }
+.el-act__step--guess { --step-color: var(--color-warning-500); --step-soft: var(--warn-soft); }
+.el-act__step--action { --step-color: var(--color-blue-600); --step-soft: var(--accent-soft); }
+.el-act__step--verify { --step-color: var(--color-normal-600); --step-soft: rgba(14, 122, 82, 0.10); }
+.el-act__step::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--step-color); }
+.el-act__step > :last-child { margin-bottom: 0; }
+.el-act h4 { display: flex; align-items: center; gap: 12px; margin: 0 -18px 14px -24px; padding: 12px 18px 12px 24px; background: var(--step-soft); border-bottom: 1px solid var(--line); }
+.el-act__number { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--step-color); color: var(--color-white);
+  font-size: 17px; font-weight: 800; box-shadow: 0 0 0 3px var(--surface-card-solid), 0 4px 10px -4px var(--step-color); }
+.el-act__title { font-size: var(--font-size-md); font-weight: var(--font-weight-bold); color: var(--text-strong); }
+.el-act__tag { margin-left: auto; padding: 2px 10px; border-radius: var(--radius-pill); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold);
+  color: var(--step-color); border: 1px solid var(--step-color); background: var(--surface-card-solid); white-space: nowrap; }
+.el-act__step--guess .el-act__tag { color: var(--warn-text); border-color: var(--warn-border); }
+.el-act__step.is-flash { animation: el-act-flash 1100ms ease-out; }
+@keyframes el-act-flash { 0% { box-shadow: 0 0 0 0 var(--step-color); } 30% { box-shadow: 0 0 0 4px var(--step-color); } 100% { box-shadow: var(--shadow-card); } }
+
+/* Addım xəritəsi */
+.el-act__stepper { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.el-act__stepper-item { --step-color: var(--color-slate-400); display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 6px; border-radius: var(--radius-pill);
+  border: 1px solid var(--line); background: var(--surface-card-solid); color: var(--text-strong); font: inherit; font-weight: var(--font-weight-semibold); cursor: pointer; }
+.el-act__stepper-item span { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--step-color); color: var(--color-white); font-size: 13px; font-weight: 800; }
+.el-act__stepper-item:not(:last-child)::after { content: "→"; margin-left: 6px; color: var(--text-muted); }
+.el-act__stepper-item:hover { border-color: var(--step-color); }
+.el-act__stepper-item:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.el-act__stepper-item--measured { --step-color: var(--color-danger-600); }
+.el-act__stepper-item--guess { --step-color: var(--color-warning-500); }
+.el-act__stepper-item--action { --step-color: var(--color-blue-600); }
+.el-act__stepper-item--verify { --step-color: var(--color-normal-600); }
+
+/* 1. Problem: rəqəm plitələri */
+.el-act__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.el-act__tile { display: grid; align-content: start; gap: 2px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--color-white); }
+.el-act__tile span { color: var(--text-muted); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); }
+.el-act__tile b { font-size: var(--font-size-xl); line-height: 1.15; font-variant-numeric: tabular-nums; color: var(--text-strong); }
+.el-act__tile small { color: var(--text-muted); font-size: var(--font-size-xs); }
+.el-act__tile--danger { border-color: var(--danger-border); background: var(--danger-soft); }
+.el-act__tile--danger b { color: var(--danger-text); }
+.el-act__tile b.el-act__tile-text { font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); line-height: 1.4; }
+
+/* 2. Sübut: ölçülmüş faktlar, hər biri ✓ ilə */
+.el-act ul.el-act__evidence { list-style: none; padding: 0; gap: 8px; }
+.el-act__evidence li { position: relative; padding-left: 30px; }
+.el-act__evidence li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 20px; height: 20px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--danger-soft); color: var(--danger-text); font-size: 12px; font-weight: 800; }
+
+/* 3. Səbəb: hər versiya ayrıca kart */
+.el-act__lead { font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); color: var(--text-strong); }
+.el-act ol.el-act__versions { list-style: none; padding: 0; margin: 0 0 var(--space-2); display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.el-act__version { position: relative; padding: 12px 14px 12px 58px; border-radius: 10px; border: 1px solid var(--warn-border); background: var(--warn-soft); }
+.el-act__version-number { position: absolute; left: 12px; top: 12px; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: var(--color-warning-500);
+  color: var(--color-navy-900); font-weight: 800; font-size: 16px; line-height: 1; }
+.el-act__version b { display: block; margin-bottom: 6px; color: var(--text-strong); }
+.el-act__version p { margin: 0 0 4px; font-size: var(--font-size-xs); }
+.el-act__version p span { color: var(--warn-text); font-weight: var(--font-weight-semibold); }
+
+/* 4. Tədbir: əsas faktlar plitə kimi */
+.el-act__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 0 0 var(--space-2); }
+.el-act__facts > div { display: grid; gap: 2px; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--color-white); }
+.el-act__facts span { color: var(--text-muted); font-size: var(--font-size-xs); font-weight: var(--font-weight-semibold); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.el-act__facts span i { font-style: normal; }
+.el-act__facts-saving { border-color: var(--accent-border) !important; background: var(--accent-soft) !important; }
+.el-act__facts-saving b { color: var(--accent-text); }
+.el-act__button--primary { background: var(--color-normal-600); color: var(--color-white); border-color: var(--color-normal-600); }
+.el-act__button--primary:hover { filter: brightness(1.08); border-color: var(--color-normal-600); }
+.el-act p { margin: 0 0 var(--space-2); }
+.el-act ul { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.el-act__big b { font-size: var(--font-size-lg); color: var(--danger-text); font-variant-numeric: tabular-nums; }
+.el-act__scroll { overflow-x: auto; }
+.el-act table { width: 100%; border-collapse: collapse; font-size: var(--font-size-xs); }
+.el-act th, .el-act td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.el-act th { color: var(--text-muted); font-weight: var(--font-weight-semibold); }
+.el-act tr.is-check td { background: var(--warn-soft); }
+.el-act dl { display: grid; grid-template-columns: minmax(130px, auto) 1fr; gap: 4px var(--space-3); margin: 0 0 var(--space-2); }
+.el-act dt { color: var(--text-muted); }
+.el-act dd { margin: 0; }
+.el-act__details summary { cursor: pointer; font-weight: var(--font-weight-semibold); min-height: 32px; display: flex; align-items: center; }
+.el-act__note { color: var(--text-muted); font-size: var(--font-size-xs); }
+.el-act__calc { margin-top: var(--space-2); padding: var(--space-2) var(--space-3); border: 1px dashed var(--accent-border); border-radius: var(--radius-sm); }
+.el-act__row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); margin: var(--space-2) 0; }
+.el-act__row label { display: grid; gap: 2px; font-size: var(--font-size-xs); color: var(--text-muted); }
+.el-act__row input, .el-act__row select { min-height: 38px; padding: 0 8px; border: 1px solid var(--color-slate-300); border-radius: var(--radius-sm);
+  background: var(--surface-card-solid); color: var(--text-strong); font: inherit; }
+.el-act__button { min-height: 38px; padding: 0 var(--space-4); border-radius: var(--radius-sm); border: 1px solid var(--color-slate-300);
+  background: var(--surface-card-solid); color: var(--accent-primary); font: inherit; font-weight: var(--font-weight-semibold); cursor: pointer; }
+.el-act__button:hover { border-color: var(--accent-primary); }
+.el-act__button:focus-visible, .el-act summary:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+
+/* 3D-nin dar paneli: cədvəllər sətir-sətir blok kimi, heç nə sağdan kəsilməsin */
+#detail-body .el-act { font-size: var(--font-size-xs); }
+#detail-body .el-act thead { display: none; }
+#detail-body .el-act tr, #detail-body .el-act td { display: block; }
+#detail-body .el-act tr { border-bottom: 1px solid var(--line); padding: 6px 0; }
+#detail-body .el-act td { border: 0; padding: 1px 0; }
+#detail-body .el-act td:first-child { font-weight: var(--font-weight-semibold); }
+#detail-body .el-act__checks td:nth-child(2)::before { content: "Yoxlama: "; color: var(--text-muted); }
+#detail-body .el-act__checks td:nth-child(3)::before { content: "Tədbir: "; color: var(--text-muted); }
+#detail-body .el-act__regime td:nth-child(2)::before { content: "İş günü: "; color: var(--text-muted); }
+#detail-body .el-act__regime td:nth-child(3)::before { content: "Qeyri-iş günü: "; color: var(--text-muted); }
+#detail-body .el-act dl { grid-template-columns: 1fr; }
+#detail-body .el-act__stepper { display: none; }
+#detail-body .el-act__step { padding: 0 12px 12px 16px; }
+#detail-body .el-act h4 { margin: 0 -12px 12px -16px; padding: 10px 12px 10px 16px; }
+#detail-body .el-act__tag { display: none; }
+#detail-body .el-act__tiles, #detail-body .el-act__facts, #detail-body .el-act ol.el-act__versions { grid-template-columns: 1fr; }
+#detail-body .el-act__row label, #detail-body .el-act__row input, #detail-body .el-act__row select { max-width: 100%; }

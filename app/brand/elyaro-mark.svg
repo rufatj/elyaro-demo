@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 56" role="img" aria-label="elyaro">
+  <defs>
+    <linearGradient id="elyaro-top" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#12B886"/><stop offset="1" stop-color="#22D3B0"/></linearGradient>
+    <linearGradient id="elyaro-middle" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8BE33A"/><stop offset="1" stop-color="#3DCB55"/></linearGradient>
+    <linearGradient id="elyaro-bottom" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#1D63E0"/><stop offset="1" stop-color="#3B8EFF"/></linearGradient>
+  </defs>
+  <g transform="skewX(-14)">
+    <rect x="22" y="4" width="40" height="13" rx="6.5" fill="url(#elyaro-top)"/>
+    <rect x="13" y="21.5" width="37" height="13" rx="6.5" fill="url(#elyaro-middle)"/>
+    <rect x="17" y="39" width="40" height="13" rx="6.5" fill="url(#elyaro-bottom)"/>
+  </g>
+</svg>

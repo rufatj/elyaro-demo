@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="./brand/elyaro-mark.svg">
+<title>Elyaro Energy — binanın 3D rəqəmsal əkizi</title>
+<link rel="stylesheet" href="./fonts/inter.css">
+<link rel="stylesheet" href="./theme.css">
+<link rel="stylesheet" href="./components.css">
+<link rel="stylesheet" href="./twin/twin.css">
+<link rel="stylesheet" href="./action-card.css">
+<script src="./static-api.js"></script>
+<script src="./theme.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="twin" id="twin">
+  <div id="stage-host" class="stage-host"></div>
+  <div class="loading-screen" id="loading-screen"><div class="spinner"></div><div id="loading-text">3D bina hazırlanır…</div></div>
+
+
+  <!-- Sol dok: yığılan başlıq, anomaliyalar / obyekt ağacı, işıqlandırma — bütövlükdə kənara sürüşür -->
+  <div class="left-dock" id="left-dock">
+    <header class="hud hud-title" id="hud-title">
+      <div class="title-compact">
+        <a class="back-link icon-link" id="back-link" href="./" hidden title="Əsas panelə qayıt">←</a>
+        <button type="button" class="title-toggle" id="title-toggle" aria-expanded="false" aria-controls="title-details" title="Rəqəmləri göstər / gizlət">
+          <span class="title-name"><span class="eyebrow">Rəqəmsal əkiz</span><span class="title-h1" id="building-title" role="heading" aria-level="1">Demo bina</span></span>
+          <span class="title-summary" id="title-summary"></span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </button>
+        <button type="button" class="icon-button dock-hide" id="dock-hide" title="Paneli kənara gizlət ([)" aria-label="Paneli gizlət">⟨</button>
+      </div>
+      <div class="collapsible" id="title-details"><div class="collapsible-inner">
+        <div class="kpi-row" id="kpi-row"></div>
+        <div id="model-badge-slot"></div>
+      </div></div>
+    </header>
+    <aside class="hud side-panel left anomaly-panel" id="anomaly-panel">
+      <button type="button" class="panel-head panel-toggle" id="anomaly-toggle" aria-expanded="false" aria-controls="anomaly-body"><h2>Anomaliyalar</h2><span class="muted" id="anomaly-count"></span><span class="chevron" aria-hidden="true">▾</span></button>
+      <div class="panel-body" id="anomaly-body">
+        <p class="panel-hint" id="anomaly-hint">Kartı seçin — kamera həmin zonaya uçur.</p>
+        <div class="anomaly-list" id="anomaly-list"></div>
+      </div>
+    </aside>
+    <aside class="hud side-panel left editor" id="editor-panel" hidden>
+      <div class="segmented left-tabs" id="left-tabs" role="tablist" aria-label="Sol panel">
+        <button data-tab="tree" class="on" role="tab">🌳 Obyekt ağacı</button>
+        <button data-tab="catalog" role="tab">🧰 Kataloq</button>
+      </div>
+      <div class="left-pane" id="tree-pane">
+        <input type="search" class="tree-search" id="tree-search" placeholder="Axtar: otaq, mərtəbə, obyekt…" aria-label="Ağacda axtar">
+        <div class="tree-body" id="tree-body" role="tree"></div>
+      </div>
+      <div class="left-pane" id="catalog-pane" hidden>
+        <input type="search" class="tree-search" id="catalog-search" placeholder="Axtar: kondisioner, LED, rozetka…" aria-label="Kataloqda axtar">
+        <p class="panel-hint catalog-hint">Kartı 3D-də otağa (və ya əraziyə) sürükləyin. Klik — seçilmiş otağa əlavə edir.</p>
+        <div class="tree-body catalog-body" id="catalog-body"></div>
+      </div>
+    </aside>
+    <section class="hud lights-panel el-settings-panel" id="settings-panel" hidden aria-label="Effektlər və performans">
+      <div class="panel-head"><h2>Effektlər və performans</h2><button class="icon-button" id="settings-close" title="Bağla" aria-label="Bağla">✕</button></div>
+      <div class="el-settings-body" id="settings-body"></div>
+    </section>
+    <section class="hud lights-panel" id="lights-panel" hidden>
+      <div class="panel-head"><h2>İşıqlandırma və gözləmə yükü</h2><button class="icon-button" id="lights-close" title="Bağla" aria-label="Bağla">✕</button></div>
+      <div class="lights-master-actions"><button type="button" class="el-button el-button--primary el-button--compact" id="all-lights-on">Hamısını yandır</button><button type="button" class="el-button el-button--secondary el-button--compact" id="all-lights-off">Hamısını söndür</button></div>
+      <div class="lights-body" id="lights-body"></div>
+    </section>
+  </div>
+  <button type="button" class="dock-handle" id="dock-handle" title="Paneli göstər (])" aria-label="Paneli göstər">⟩<span>Panel</span></button>
+
+  <!-- Sol: 3D alətləri (şaquli, yığılan rels). Yığılı: yalnız ikon; açıq: ikon + mətn. Köhnə üst-mərkəz paneli əvəz edir. -->
+  <nav class="hud toolbar el-rail" id="toolbar" aria-label="3D alətləri">
+    <div class="segmented el-rail__group" id="view-switch" role="group" aria-label="Görünüş">
+      <button type="button" data-view="exterior" title="Xarici görünüş (1)" aria-label="Xarici görünüş"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V6l8-3 8 3v15M2 21h20M9.5 21v-5h5v5M8 9h2M14 9h2M8 13h2M14 13h2"/></svg><span class="tool-label">Xarici</span><span class="key">1</span></button>
+      <button type="button" data-view="floor" title="Bir mərtəbə (3)" aria-label="Bir mərtəbə"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 3 8.5l9 4.5 9-4.5L12 4zM3 13l9 4.5 9-4.5M3 17.5 12 22l9-4.5"/></svg><span class="tool-label">Mərtəbə</span><span class="key">3</span></button>
+    </div>
+    <button type="button" class="tool" id="plan-view-button" title="2D plan görünüşü — yuxarıdan (T)" aria-label="2D plan"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 12h9M13 4v16M13 15h7"/></svg><span class="tool-label">2D plan</span><span class="key">T</span></button>
+    <span class="divider" role="separator"></span>
+    <button type="button" class="tool accent" id="tour-button" title="Avtomatik təqdimat turu, tam ekran (P)" aria-label="Təqdimat"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 8.5v7l6-3.5-6-3.5z"/></svg><span class="tool-label">Təqdimat</span><span class="key">P</span></button>
+    <button type="button" class="tool live" id="live-button" title="Real vaxt xəbərdarlıq demosu (L)" aria-label="Canlı demo"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM8.2 8.2a5.4 5.4 0 0 0 0 7.6M15.8 8.2a5.4 5.4 0 0 1 0 7.6M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></svg><span class="tool-label">Canlı demo</span><span class="key">L</span></button>
+    <span class="divider" role="separator"></span>
+    <button type="button" class="tool" id="network-button" title="Elektrik qoşulmalarını skelet kimi göstər" aria-label="Elektrik skeleti"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><span class="tool-label">Elektrik skeleti</span></button>
+    <button type="button" class="tool" id="lighting-button" title="Otaq, fasad və küçə işıqlarını idarə et" aria-label="İşıqlar"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="tool-label">İşıqlar</span></button>
+    <span class="divider" role="separator"></span>
+    <div class="segmented el-rail__group" id="mode-switch" role="group" aria-label="Rejim">
+      <button type="button" data-mode="view" class="on" title="Baxış rejimi (M)" aria-label="Baxış rejimi"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg><span class="tool-label">Baxış</span></button>
+      <button type="button" data-mode="edit" id="edit-button" title="Redaktə rejimi (M)" aria-label="Redaktə rejimi"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4"/></svg><span class="tool-label">Redaktə</span></button>
+    </div>
+    <div class="el-rail__spacer"></div>
+    <div class="more-wrap">
+      <button type="button" class="tool" id="more-button" aria-expanded="false" aria-controls="more-menu" aria-haspopup="true" title="Daha çox: görünüşlər, səma, rəng, torpaq, insanlar, keyfiyyət, kömək" aria-label="Daha çox"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg><span class="tool-label">Daha çox</span></button>
+      <div class="more-menu" id="more-menu" role="menu" aria-label="Daha çox">
+        <div class="menu-heading">Görünüş</div>
+        <div class="segmented menu-views" id="view-switch-more" role="group" aria-label="Əlavə görünüşlər">
+          <button data-view="cutaway" title="Kəsik görünüş — ön divarlar gizlənir (2)"><span class="key">2</span>Kəsik</button>
+          <button data-view="exploded" title="Mərtəbələr aralı (4)"><span class="key">4</span>Partlamış</button>
+        </div>
+        <label class="menu-field" title="Səma: Avtomatik (playback vaxtına görə günəş) / Gündüz / Gecə · N — əl ilə keçid">Səma
+          <select id="sky-select" aria-label="Səma rejimi">
+            <option value="auto" title="Avtomatik (playback vaxtı)">Avtomatik</option>
+            <option value="day">Gündüz</option>
+            <option value="night">Gecə</option>
+          </select>
+        </label>
+        <label class="menu-field">Rəng
+          <select id="color-select">
+            <option value="anomaly">Anomaliyalar</option>
+            <option value="type">Otaq tipi</option>
+            <option value="energy">İllik enerji</option>
+            <option value="intensity">kVt·saat/m²</option>
+            <option value="power">Güc sıxlığı, W/m²</option>
+          </select>
+        </label>
+        <label class="menu-field" title="Yeraltı mərtəbələri görmək üçün yarışəffaf və ya kəsik">Torpaq
+          <select id="ground-select">
+            <option value="solid">Tam</option>
+            <option value="transparent">Yarışəffaf</option>
+            <option value="section">Kəsik</option>
+          </select>
+        </label>
+        <div class="menu-heading">Göstər</div>
+        <button type="button" class="menu-toggle on" id="people-button" role="menuitemcheckbox" title="İnsanlar (datadakı insan sayı)">👥 İnsanlar</button>
+        <button type="button" class="menu-action" id="effects-button" role="menuitem" title="Ağaclar, kölgə, parıltı, insanlar, animasiyalar — zəif kompüter üçün ayrıca söndürülür">✦ Effektlər və performans…</button>
+        <button type="button" class="menu-toggle" id="fps-button" role="menuitemcheckbox" title="Status çipində FPS göstər">⏱ FPS göstər</button>
+        <button type="button" class="menu-toggle" id="rotate-button" role="menuitemcheckbox" title="Avtomatik fırlanma">⟳ Avtomatik fırlanma</button>
+        <button type="button" class="menu-action" id="camera-button" role="menuitem" title="Kameranı sıfırla (R)">⌂ Kameranı sıfırla</button>
+        <div class="menu-heading">Ekran</div>
+        <button type="button" class="menu-toggle" id="projector-button" role="menuitemcheckbox" title="Proyektor rejimi: daha böyük şrift, sadə HUD (J)">📽 Proyektor rejimi</button>
+        <button type="button" class="menu-action" id="help-button" role="menuitem" title="Qısayollar (?)">? Qısayollar</button>
+      </div>
+    </div>
+    <button type="button" class="tool el-rail__toggle" id="rail-toggle" aria-expanded="true" aria-controls="toolbar" title="Alətləri yığ / aç" aria-label="Alətləri yığ / aç"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="tool-label">Yığ</span></button>
+  </nav>
+
+
+  <!-- Redaktə rejimi: alət paneli -->
+  <nav class="hud edit-toolbar" id="edit-toolbar" aria-label="Redaktə alətləri" hidden>
+    <div class="segmented" role="group" aria-label="Alət">
+      <button data-tool="select" title="Seç (V)"><span class="tool-icon">➤</span><span class="tool-label">Seç</span></button>
+      <button data-tool="translate" title="Köçür (W)"><span class="tool-icon">✥</span><span class="tool-label">Köçür</span></button>
+      <button data-tool="rotate" title="Fırlat (E)"><span class="tool-icon">⟲</span><span class="tool-label">Fırlat</span></button>
+      <button data-tool="scale" title="Ölçü dəyiş (S)"><span class="tool-icon">⤢</span><span class="tool-label">Ölçü</span></button>
+      <button data-tool="measure" title="Ölçmə (D)"><span class="tool-icon">📏</span><span class="tool-label">Ölçmə</span></button>
+    </div>
+    <span id="edit-tool-slot" class="edit-tool-slot"></span>
+    <span class="divider"></span>
+    <button class="tool icon" id="undo-button" title="Geri (Ctrl+Z)" disabled>↶</button>
+    <button class="tool icon" id="redo-button" title="Təkrar (Ctrl+Y)" disabled>↷</button>
+    <button class="tool icon" id="duplicate-button" title="Kopyala və yapışdır (Ctrl+D)">⧉</button>
+    <button class="tool icon danger-tool" id="delete-button" title="Sil (Del)">🗑</button>
+    <span class="divider"></span>
+    <button class="tool on" id="snap-button" title="Snap: tor və divarlar (G). Alt basılı — müvəqqəti söndürülür"><span class="tool-icon">⌗</span><span class="tool-label">Snap</span></button>
+    <label class="tool select-tool" title="Tor addımı"><span class="tool-label secondary">Tor</span>
+      <select id="grid-select"><option value="0.1">0,1 m</option><option value="0.25">0,25 m</option><option value="0.5" selected>0,5 m</option><option value="1">1 m</option><option value="2">2 m</option></select>
+    </label>
+    <div class="add-wrap">
+      <button class="tool accent" id="add-button" title="Obyekt əlavə et">＋ Əlavə et</button>
+      <div class="add-menu hud" id="add-menu" hidden></div>
+    </div>
+    <button class="tool" id="import-button" title="Plan importu: DXF, IFC, PNG/JPG/PDF altlığı"><span class="tool-icon">⤓</span><span class="tool-label">İdxal</span></button>
+    <button class="tool" id="json-button" title="Modeli JSON kimi saxla / aç"><span class="tool-icon">⇅</span><span class="tool-label secondary">JSON</span></button>
+  </nav>
+
+
+  <!-- Sağ: xüsusiyyətlər (redaktə rejimi) -->
+  <aside class="hud side-panel right props-panel" id="props-panel" hidden>
+    <div class="panel-head"><h2 id="props-title">Xüsusiyyətlər</h2></div>
+    <div class="detail-body" id="props-body"></div>
+  </aside>
+  <div class="hud edit-status" id="edit-status" role="status" aria-live="polite" hidden></div>
+
+  <!-- Zəif kompüter rejimi avtomatik açılanda qısa bildiriş (bloklamır) -->
+  <div class="hud el-auto-notice" id="auto-weak-notice" role="status" hidden>
+    <span>FPS aşağı idi — <b>zəif kompüter rejimi</b> avtomatik açıldı.</span>
+    <button type="button" class="el-button el-button--secondary" id="auto-weak-undo">Geri qaytar</button>
+    <button type="button" class="icon-button" id="auto-weak-close" aria-label="Bağla">✕</button>
+  </div>
+
+  <div class="el-device-label" id="device-label" role="tooltip" hidden></div>
+
+  <!-- Görünüşü sıfırla (R, və ya boş yerə iki klik) -->
+  <button type="button" class="hud el-reset-view" id="reset-view-button" title="Görünüşü sıfırla (R · boş yerə iki klik)" aria-label="Görünüşü sıfırla">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span>Sıfırla</span>
+  </button>
+
+  <!-- Sağ: mərtəbə seçicisi -->
+  <div class="hud floor-picker" id="floor-picker" aria-label="Mərtəbə seçicisi"></div>
+
+  <!-- Sağ: seçilmiş obyektin paneli -->
+  <aside class="hud side-panel right" id="detail-panel" hidden>
+    <div class="panel-head"><button class="back-button" id="detail-back" title="Geri (Esc)">← Geri</button><button class="icon-button" id="detail-close" title="Bağla (Esc)">✕</button></div>
+    <div class="detail-body" id="detail-body"></div>
+  </aside>
+
+  <!-- Aşağı: zaman sürgüsü -->
+  <footer class="hud timeline" id="timeline">
+    <button class="play-button" id="play-button" title="İli oynat (boşluq)">▶</button>
+    <div class="segmented small" id="period-switch" role="group" aria-label="Dövr">
+      <button data-period="year" class="on">Bütün il</button>
+      <button data-period="month">Ay</button>
+      <button data-period="week">Həftə</button>
+      <button data-period="hour" title="İl boyu saat-saat playback, real günəş mövqeyi">Saat</button>
+    </div>
+    <div class="hour-controls" id="hour-controls" hidden>
+      <input type="datetime-local" id="hour-input" step="3600" aria-label="Tarix və saat">
+      <select id="speed-select" aria-label="Sürət"></select>
+    </div>
+    <div class="timeline-track">
+      <canvas id="timeline-canvas" height="46"></canvas>
+      <input type="range" id="timeline-slider" min="0" max="0" value="0" aria-label="Dövr seçimi">
+      <div class="timeline-months" id="timeline-months"></div>
+    </div>
+    <div class="timeline-readout" id="timeline-readout"></div>
+  </footer>
+
+
+  <!-- Legend və status -->
+  <div class="legend-wrap" id="legend-wrap">
+    <div class="hud legend" id="legend" role="region" aria-label="Rənglərin izahı"></div>
+    <button type="button" class="hud legend-button" id="legend-button" aria-expanded="false" aria-controls="legend" title="Rənglərin izahı">ⓘ Rənglər</button>
+  </div>
+  <div class="hud status-pill" id="status-pill">
+    <button type="button" class="pill-main" id="pill-toggle" aria-expanded="false" aria-controls="pill-details" title="İnsan sayı və detallar"><span id="pill-people">👥 —</span><span id="pill-fps" hidden></span><span class="chevron" aria-hidden="true">▴</span></button>
+    <div class="collapsible" id="pill-details"><div class="collapsible-inner">
+      <div class="pill-line" id="people-chip" title="İnsan sayı datadan gəlir; fiqur sayı performans üçün miqyaslanır"></div>
+      <div class="pill-line muted" id="status-chip"></div>
+    </div></div>
+  </div>
+
+  <!-- Hover tooltip -->
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  <!-- Təqdimat turu kartı -->
+  <button class="presentation-exit" id="presentation-exit" type="button" title="Təqdimatdan çıx (Esc)">✕ Çıx</button>
+  <div class="tour-card" id="tour-card" hidden>
+    <div class="tour-step" id="tour-step"></div>
+    <div class="tour-title" id="tour-title"></div>
+    <div class="tour-text" id="tour-text"></div>
+    <div class="tour-progress"><div id="tour-progress-bar"></div></div>
+    <div class="tour-actions"><span class="intro-voice" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="tour-voice-note" id="tour-voice-note" hidden>Səs üçün Microsoft Edge (internet)</span><button id="tour-voice" aria-pressed="true">🔊 Səs</button><button id="tour-previous">← Əvvəlki</button><button id="tour-pause">❚❚ Fasilə</button><button id="tour-next">Növbəti →</button><button id="tour-stop">Turdan çıx (Esc)</button></div>
+  </div>
+  <div class="summary-screen" id="summary-screen" hidden></div>
+
+  <!-- W1-10: qısa giriş (intro.js) -->
+  <div class="intro" id="intro" hidden>
+    <section class="intro-calendar" id="intro-calendar" aria-label="Təqvim"></section>
+    <section class="intro-card" id="intro-card" aria-live="polite"></section>
+    <div class="intro-bar"><div class="intro-bar__track"><div id="intro-progress"></div></div>
+      <span class="intro-voice-note" id="intro-voice-note" hidden>Səsli izah üçün Microsoft Edge (internet)</span>
+      <button type="button" class="intro-voice-button" id="intro-voice" aria-pressed="true">🔊 Səs</button>
+      <button type="button" class="intro-skip" id="intro-skip">Keç <span aria-hidden="true">→</span></button></div>
+  </div>
+  <div class="print-sheet" id="print-sheet" aria-hidden="true"></div>
+
+  <!-- Canlı xəbərdarlıq paneli -->
+  <section class="hud live-panel" id="live-panel" hidden>
+    <div class="panel-head"><h2><span class="live-dot" id="live-dot"></span>Canlı xəbərdarlıq demosu</h2><button class="icon-button" id="live-close" title="Bağla">✕</button></div>
+    <p class="panel-hint">Sayğac datası saat-saat "oxunur". ML modeli hər saat üçün normal istehlakı proqnozlaşdırır, sapma toplanır (CUSUM). Toplanan sapma həddi keçəndə binada zona qırmızıya dönür.</p>
+    <div class="live-controls">
+      <select id="live-preset"></select>
+      <select id="live-speed"><option value="2">2 saat/san</option><option value="6" selected>6 saat/san</option><option value="24">1 gün/san</option></select>
+      <button class="tool accent" id="live-play">▶ Başlat</button>
+    </div>
+    <div class="live-clock" id="live-clock"></div>
+    <canvas id="live-chart" height="140" aria-label="Son 7 gün: faktiki istehlak və ML proqnozu"></canvas>
+    <div class="live-legend" aria-hidden="true"><span><i></i>Faktiki</span><span><i class="dashed"></i>ML proqnozu</span><span><i class="area"></i>Sapma</span><span><i class="alarm"></i>Xəbərdarlıq</span></div>
+    <div class="cusum-meter"><div class="cusum-label">Toplanan sapma</div><div class="cusum-bar"><div id="cusum-fill"></div><span id="cusum-threshold-mark"></span></div><div class="cusum-value" id="cusum-value"></div></div>
+    <div class="live-alerts" id="live-alerts"></div>
+  </section>
+
+  <!-- Qısayollar -->
+  <div class="modal-backdrop" id="help-modal" hidden>
+    <div class="modal small">
+      <div class="panel-head"><h2>Qısayollar</h2><button class="icon-button" data-close="help-modal">✕</button></div>
+      <dl class="shortcut-list">
+        <dt>1 · 2 · 3 · 4</dt><dd>Xarici · Kəsik · Mərtəbə · Partlamış görünüş</dd>
+        <dt>Klik</dt><dd>Otağı seç — kamera uçur, panel açılır</dd>
+        <dt>R</dt><dd>Kameranı sıfırla</dd>
+        <dt>F</dt><dd>Seçilmiş otağa fokus</dd>
+        <dt>P</dt><dd>Təqdimat turu</dd>
+        <dt>L</dt><dd>Canlı xəbərdarlıq demosu</dd>
+        <dt>N</dt><dd>Gecə / gündüz (əl ilə)</dd>
+        <dt>Boşluq</dt><dd>İli oynat / dayandır</dd>
+        <dt>Esc</dt><dd>Geri qayıt</dd>
+        <dt>M</dt><dd>Baxış / Redaktə rejimi</dd>
+        <dt>W · E · S</dt><dd>Redaktədə: köçür · fırlat · ölçü dəyiş</dd>
+        <dt>D</dt><dd>Ölçmə aləti (iki nöqtə)</dd>
+        <dt>G</dt><dd>Snap aç/söndür (Alt — müvəqqəti söndür, Shift — ox kilidi)</dd>
+        <dt>Ctrl+Z / Ctrl+Y</dt><dd>Geri / təkrar</dd>
+        <dt>Ctrl+C / V / D</dt><dd>Kopyala / yapışdır / dublikat</dd>
+        <dt>Del</dt><dd>Seçilmiş obyekti sil</dd>
+        <dt>A · O · Q · I</dt><dd>Divar · otaq · qapı · pəncərə alətləri</dd>
+        <dt>T</dt><dd>2D plan görünüşü (yuxarıdan)</dd>
+        <dt>5 … 9</dt><dd>Kamera əlfəcini (Shift+5…9 — saxla)</dd>
+        <dt>J</dt><dd>Proyektor rejimi</dd>
+        <dt>[ · ]</dt><dd>Sol paneli gizlət · göstər</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="import-modal" hidden>
+    <div class="modal import-modal">
+      <div class="panel-head"><h2>Plan importu</h2><button class="icon-button" data-close="import-modal">✕</button></div>
+      <div class="segmented" id="import-tabs" role="tablist">
+        <button data-tab="dxf" class="on">DXF (AutoCAD)</button>
+        <button data-tab="ifc">IFC (BIM)</button>
+        <button data-tab="image">Şəkil / PDF altlığı</button>
+      </div>
+      <div class="import-pane" data-pane="dxf">
+        <label class="tool file-tool">DXF faylı seç<input type="file" id="dxf-file" accept=".dxf" hidden></label>
+        <div id="dxf-body"></div>
+      </div>
+      <div class="import-pane" data-pane="ifc" hidden>
+        <label class="tool file-tool">IFC faylı seç<input type="file" id="ifc-file" accept=".ifc" hidden></label>
+        <p class="panel-hint">Mərtəbələr (mənfi hündürlük → yeraltı), otaqlar (IfcSpace) və divarlar (IfcWall) idxal olunur. web-ifc (MPL-2.0) yalnız bu düymədə yüklənir.</p>
+        <div id="ifc-body"></div>
+      </div>
+      <div class="import-pane" data-pane="image" hidden>
+        <label class="tool file-tool">PNG / JPG / PDF seç<input type="file" id="image-file" accept=".png,.jpg,.jpeg,.pdf,image/png,image/jpeg,application/pdf" hidden></label>
+        <div id="image-body"></div>
+      </div>
+      <div class="modal-status" id="import-status"></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="json-modal" hidden>
+    <div class="modal">
+      <div class="panel-head"><h2>Bina modeli (JSON)</h2><button class="icon-button" data-close="json-modal">✕</button></div>
+      <textarea id="json-textarea" spellcheck="false" aria-label="Bina modeli JSON"></textarea>
+      <div class="button-row">
+        <button class="tool" id="json-copy">Kopyala</button>
+        <button class="tool" id="json-download">Fayl kimi yüklə</button>
+        <label class="tool">Fayldan oxu<input type="file" id="json-file" accept=".json,application/json" hidden></label>
+        <button class="tool accent" id="json-apply">Tətbiq et</button>
+      </div>
+      <div class="modal-status" id="json-status"></div>
+    </div>
+  </div>
+</div>
+<script type="module" src="./twin/app.js?v=20261201-autoroute3"></script>
+</body>
+</html>

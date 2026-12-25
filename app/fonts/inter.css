@@ -1,0 +1,6 @@
+/* Inter 4.1 (rsms/inter, SIL Open Font License 1.1, see Inter-OFL-LICENSE.txt), local woff2.
+   Offline-safe: no external font requests on the Demo Day projector. Weights: 400, 500, 600, 700. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("./Inter-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("./Inter-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("./Inter-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 700; font-display: swap; src: url("./Inter-Bold.woff2") format("woff2"); }

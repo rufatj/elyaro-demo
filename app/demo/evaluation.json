@@ -1,0 +1,25 @@
+{
+ "label": "SİNTETİK test: cavabı məlum olan 15 süni bina (real bina deyil)",
+ "buildings": 15,
+ "true_periods": 62,
+ "found_periods": 61,
+ "recall_pct": 98.4,
+ "within_30_pct": 96.8,
+ "reported_rows": 71,
+ "false_rows": 8,
+ "precision_rows_pct": 88.7,
+ "precision_kwh_pct": 99.5,
+ "median_kwh_error_pct": 2.5,
+ "wape_pct": 3.9,
+ "alerted_periods": 62,
+ "detection_delay_median_h": 2.0,
+ "detection_delay_p90_h": 6.0,
+ "false_alarm_days": 8,
+ "clean_days": 3913,
+ "false_alarm_days_per_100": 0.2,
+ "notes": [
+  "Süni binaları öz generatorumuz yaradıb: bu, metodu yoxlayır, real binada dəqiqliyi sübut etmir.",
+  "Gecikmə və yalançı xəbərdarlıq həmin ilin özündən qurulmuş baza xətti ilə hesablanıb (nikbin qiymət)."
+ ],
+ "method": "scripts/evaluate_engine_a.py; qiymətləndirmə qaydası tapşırıq sənədinin §5 qaydasıdır"
+}

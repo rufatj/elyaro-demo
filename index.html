@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elyaro: finding wasted energy in a building</title>
+<meta name="description" content="Elyaro reads one electricity meter, learns what is normal for the hour and the weather, and shows where a building wastes energy. Interactive demo with a 3D twin.">
+<meta property="og:title" content="Elyaro: finding wasted energy in a building">
+<meta property="og:description" content="Anomaly detection, savings scenarios and a 3D twin of an office building. Interactive demo on synthetic data.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://aienergy.rufatjabra.me/shots/twin.jpg">
+<link rel="icon" type="image/svg+xml" href="./app/brand/elyaro-mark.svg">
+<link rel="stylesheet" href="./app/fonts/inter.css">
+<link rel="stylesheet" href="./landing.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./"><img src="./app/brand/elyaro-mark.svg" alt="" width="34" height="30">Elyaro</a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="az" aria-pressed="false">AZ</button></div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero__text">
+      <h1 data-en="Where does a building waste energy?" data-az="Bina enerjini harada itirir?">Where does a building waste energy?</h1>
+      <p class="lead" data-en="Elyaro reads one electricity meter, learns what is normal for that hour and that weather, and points to the periods that cost more than they should." data-az="Elyaro bir elektrik sayğacını oxuyur, həmin saat və hava üçün normal istehlakı öyrənir və artıq xərc olan dövrləri göstərir.">Elyaro reads one electricity meter, learns what is normal for that hour and that weather, and points to the periods that cost more than they should.</p>
+      <p class="actions"><a class="cta" href="./app/?demo=1" data-en="Open the live demo" data-az="Canlı demonu aç">Open the live demo</a>
+      <span class="hint" data-en="Runs in your browser. The interface is in Azerbaijani; a computer screen works best." data-az="Brauzerdə işləyir. Kompüter ekranında daha rahatdır.">Runs in your browser. The interface is in Azerbaijani; a computer screen works best.</span></p>
+    </div>
+    <a class="hero__shot" href="./app/?demo=1" aria-label="Open the live demo"><img src="./shots/twin.jpg" width="1600" height="900" alt="3D twin of an office building with the wasted energy marked on the roof and floors"></a>
+  </section>
+
+  <section class="year" aria-labelledby="year-title">
+    <h2 id="year-title" data-en="One year of a demo building, day by day" data-az="Demo binanın bir ili, gün-gün">One year of a demo building, day by day</h2>
+    <div class="year__chart" id="year-chart"></div>
+    <p class="year__read" id="year-read" aria-live="polite"></p>
+  </section>
+
+  <section class="how">
+    <h2 data-en="How it works" data-az="Necə işləyir">How it works</h2>
+    <ol>
+      <li><b data-en="Learn normal" data-az="Normanı öyrən">Learn normal</b><span data-en="For every hour, the expected load comes from clean days with the same day type and similar temperature." data-az="Hər saat üçün gözlənilən yük eyni gün növündən və oxşar temperaturlu təmiz günlərdən hesablanır.">For every hour, the expected load comes from clean days with the same day type and similar temperature.</span></li>
+      <li><b data-en="Find what lasts" data-az="Davamlı artımı tap">Find what lasts</b><span data-en="A robust score finds increases that last for days. LightGBM and Isolation Forest check the same periods independently." data-az="Dayanıqlı statistik bal günlərlə davam edən artımı tapır. LightGBM və Isolation Forest eyni dövrləri ayrıca yoxlayır.">A robust score finds increases that last for days. LightGBM and Isolation Forest check the same periods independently.</span></li>
+      <li><b data-en="Suggest a cause" data-az="Səbəbi təklif et">Suggest a cause</b><span data-en="Hour, weather and occupancy point to a likely system, such as cooling or ventilation. One meter cannot prove it, so the app says what to inspect on site." data-az="Saat, hava və insan sayı ehtimal olunan sistemi göstərir (soyutma, ventilyasiya və s.). Bir sayğac bunu sübut etmir, ona görə tətbiq yerində nəyi yoxlamağı yazır.">Hour, weather and occupancy point to a likely system, such as cooling or ventilation. One meter cannot prove it, so the app says what to inspect on site.</span></li>
+      <li><b data-en="Warn early" data-az="Tez xəbər ver">Warn early</b><span data-en="A cumulative-sum monitor adds up small deviations and raises an alert with the daily cost of waiting." data-az="Kumulyativ monitor kiçik sapmaları toplayır və gecikmənin gündəlik qiyməti ilə xəbərdarlıq verir.">A cumulative-sum monitor adds up small deviations and raises an alert with the daily cost of waiting.</span></li>
+    </ol>
+  </section>
+
+  <section class="shots">
+    <figure><img src="./shots/overview.jpg" loading="lazy" width="1600" height="900" alt="Dashboard with total consumption, wasted energy, cost and savings"><figcaption data-en="Dashboard: consumption, waste, cost and three separate savings figures" data-az="İdarəetmə paneli: istehlak, israf, xərc və üç ayrı qənaət rəqəmi">Dashboard: consumption, waste, cost and three separate savings figures</figcaption></figure>
+    <figure><img src="./shots/finding.jpg" loading="lazy" width="1600" height="900" alt="Card of one finding with problem, evidence, cause, action and effect"><figcaption data-en="Every finding: problem, evidence, likely cause, action, effect" data-az="Hər tapıntı: problem, sübut, ehtimal olunan səbəb, tədbir, effekt">Every finding: problem, evidence, likely cause, action, effect</figcaption></figure>
+  </section>
+
+  <section class="about">
+    <div>
+      <h2 data-en="My part" data-az="Mənim işim">My part</h2>
+      <p data-en="Built for the Energy AI Hackathon in Baku, December 2026, by Theta, a team of four. I led the team and the data and machine-learning side. My teammates built the 3D twin, the interface, the backend and the pitch." data-az="Layihəni 2026-cı ilin dekabrında Bakıda Energy AI Hackathon üçün dörd nəfərlik Theta komandası hazırlayıb. Mən komandaya, data və maşın öyrənməsi hissəsinə rəhbərlik etmişəm. 3D əkizi, interfeysi, backend-i və təqdimatı komanda yoldaşlarım qurub.">Built for the Energy AI Hackathon in Baku, December 2026, by Theta, a team of four. I led the team and the data and machine-learning side. My teammates built the 3D twin, the interface, the backend and the pitch.</p>
+      <p class="tech">Python, pandas, scikit-learn, LightGBM, FastAPI, JavaScript, three.js</p>
+    </div>
+    <div>
+      <h2 data-en="What this demo is, and is not" data-az="Bu demo nədir, nə deyil">What this demo is, and is not</h2>
+      <p data-en="The building and its data are synthetic. Eight waste periods were hidden in the data, and the detector found all eight. The results were calculated once with the full Python version; this site has no server, so uploading your own file is switched off. The hackathon building's data is not shown here." data-az="Bina və datası sintetikdir. Dataya səkkiz israf dövrü gizlədilib və detektor səkkizini də tapıb. Nəticələr tam Python versiyası ilə bir dəfə hesablanıb. Bu saytda server yoxdur, ona görə öz faylını yükləmək bağlıdır. Hakatondakı real binanın datası burada göstərilmir.">The building and its data are synthetic. Eight waste periods were hidden in the data, and the detector found all eight. The results were calculated once with the full Python version; this site has no server, so uploading your own file is switched off. The hackathon building's data is not shown here.</p>
+    </div>
+  </section>
+</main>
+<footer><span>Rüfət Cəbrayıllı</span><a href="https://github.com/rufatj">GitHub</a></footer>
+<script>
+(function () {
+  let year = null; let language = 'en';
+  const number = (value) => Math.round(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  const words = {
+    en: { idle: (y) => `${y.findings.length} waste periods, ${number(y.excess)} kWh above normal, about ${number(y.cost)} AZN. Move over a red band to see it.`, unit: 'kWh above normal', chart: 'Daily consumption for one year with the waste periods in red',
+      parts: { 'iş saatları': 'working hours', 'axşam': 'evening', 'gecə': 'night', 'qeyri-iş günü': 'days off', 'bütün gün': 'all day', 'səhər tezdən': 'early morning' } },
+    az: { idle: (y) => `${y.findings.length} israf dövrü, normadan ${number(y.excess)} kVt·saat artıq, təxminən ${number(y.cost)} AZN. Görmək üçün qırmızı zolağın üzərinə gəl.`, unit: 'kVt·saat normadan artıq', chart: 'Bir ilin gündəlik istehlakı, israf dövrləri qırmızı ilə', parts: {} },
+  };
+  const read = document.getElementById('year-read');
+  function idle() { if (year) { read.textContent = words[language].idle(year); } }
+  function describe(finding) {
+    const part = words[language].parts[finding.part] || finding.part;
+    read.textContent = `${finding.start} – ${finding.end}, ${part}: ${number(finding.kwh)} ${words[language].unit}`;
+  }
+  function draw() {
+    const width = 1460; const height = 220; const step = width / year.actual.length; const top = Math.max(...year.actual) * 1.05;
+    const y = (value) => height - value / top * height;
+    const line = (values) => values.map((value, index) => `${index ? 'L' : 'M'}${(index * step + step / 2).toFixed(1)} ${y(value).toFixed(1)}`).join('');
+    const bands = year.findings.map((finding, index) => `<rect class="band" tabindex="0" data-index="${index}" x="${(finding.from * step).toFixed(1)}" y="0" width="${((finding.to - finding.from + 1) * step).toFixed(1)}" height="${height}"><title>${finding.start} – ${finding.end}</title></rect>`).join('');
+    document.getElementById('year-chart').innerHTML = `<svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" role="img" aria-label="${words[language].chart}"><path class="normal" d="${line(year.normal)}"/><path class="actual" d="${line(year.actual)}"/>${bands}</svg>`;
+    document.querySelectorAll('.band').forEach((band) => {
+      const show = () => describe(year.findings[Number(band.dataset.index)]);
+      band.addEventListener('pointerenter', show); band.addEventListener('focus', show); band.addEventListener('click', show);
+      band.addEventListener('pointerleave', idle); band.addEventListener('blur', idle);
+    });
+  }
+  function setLanguage(next) {
+    language = next; document.documentElement.lang = next;
+    document.querySelectorAll('[data-en]').forEach((node) => { node.textContent = node.dataset[next]; });
+    document.querySelectorAll('[data-lang]').forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.lang === next)));
+    try { localStorage.setItem('elyaro-landing-language', next); } catch (error) { /* private mode */ }
+    if (year) { draw(); idle(); }
+  }
+  document.querySelectorAll('[data-lang]').forEach((button) => button.addEventListener('click', () => setLanguage(button.dataset.lang)));
+  let stored = null; try { stored = localStorage.getItem('elyaro-landing-language'); } catch (error) { /* private mode */ }
+  if (stored === 'az') { setLanguage('az'); }
+  fetch('./app/demo/year.json').then((response) => response.json()).then((data) => { year = data; draw(); idle(); }).catch(() => { document.querySelector('.year').hidden = true; });
+}());
+</script>
+</body>
+</html>

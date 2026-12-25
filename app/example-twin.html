@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>elyaro — Rəqəmsal əkiz (nümunə)</title>
+<link rel="stylesheet" href="./fonts/inter.css">
+<link rel="stylesheet" href="./theme.css">
+<link rel="stylesheet" href="./twin/twin.css">
+<link rel="stylesheet" href="./example/example-twin.css">
+<script src="./theme.js"></script>
+<script src="./vendor/chart/chart.umd.js"></script>
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/build/three.module.js",
+  "three/addons/": "./vendor/three/examples/jsm/"
+} }
+</script>
+</head>
+<body class="ex-body-root">
+<div class="ex" id="ex">
+  <header class="ex-top">
+    <div class="ex-top__title">
+      <span class="ex-badge">Nümunə · simulyasiya</span>
+      <h1>Rəqəmsal əkiz: <span id="ex-building-name">bina</span></h1>
+      <p>3D Model-dəki eyni bina, hər otaq və hər cihaz səviyyəsində: BMS qoşulsaydı nə görərdik.</p>
+    </div>
+    <div class="ex-top__tools">
+      <div class="ex-months" id="ex-months" role="tablist" aria-label="Ay seçimi"></div>
+      <label class="ex-file" title="scripts/generate_example_twin.py ilə yaradılmış başqa bina datası">Data faylı…<input type="file" id="ex-data-input" accept=".json,application/json" hidden></label>
+    </div>
+  </header>
+
+  <div class="ex-body">
+    <div class="ex-stage" id="ex-stage">
+      <div class="ex-canvas" id="ex-canvas"></div>
+      <nav class="ex-floors" id="ex-floors" aria-label="Mərtəbə seçimi"></nav>
+      <div class="ex-legend" aria-hidden="true">
+        <span><i class="is-fault"></i>Nasazlıq (cihaz xarabdır)</span>
+        <span><i class="is-waste"></i>İsraf (cihaz artıq işləyir)</span>
+        <span><i class="is-device"></i>Problemli cihaz</span>
+      </div>
+      <div class="ex-hint">Mərtəbə seçin, otağa və ya cihaza klikləyin</div>
+      <div class="ex-tooltip" id="ex-tooltip" hidden></div>
+      <div class="ex-loading" id="ex-loading">Rəqəmsal əkiz hazırlanır…</div>
+    </div>
+
+    <aside class="ex-panel" aria-label="Məlumat paneli">
+      <div class="ex-tabs" role="tablist">
+        <button type="button" role="tab" data-tab="overview" class="is-active">Ümumi</button>
+        <button type="button" role="tab" data-tab="findings">Tapıntılar <b id="ex-count"></b></button>
+        <button type="button" role="tab" data-tab="room">Otaq</button>
+        <button type="button" role="tab" data-tab="device">Cihaz</button>
+      </div>
+      <div class="ex-panel__body" id="ex-panel"></div>
+    </aside>
+  </div>
+</div>
+<script type="module" src="./example/example-twin.js"></script>
+</body>
+</html>

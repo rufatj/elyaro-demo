@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="./brand/elyaro-mark.svg">
+<title>Elyaro Energy — enerji itkisini tap və qarşısını al</title>
+<link rel="stylesheet" href="./fonts/inter.css">
+<link rel="stylesheet" href="./theme.css">
+<link rel="stylesheet" href="./components.css">
+<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./integrations.css">
+<link rel="stylesheet" href="./telegram-demo.css">
+<link rel="stylesheet" href="./action-card.css">
+<link rel="stylesheet" href="./insights.css">
+<script src="./static-api.js"></script>
+<script src="./theme.js"></script>
+<script src="./vendor/chart/chart.umd.js"></script>
+</head>
+<body class="el-shell">
+<aside class="el-sidebar" id="app-sidebar" aria-label="Əsas naviqasiya">
+  <div class="el-sidebar__brand"><img class="el-brand-mark" src="./brand/elyaro-mark.svg" alt="" width="34" height="30"><span class="el-wordmark el-wordmark--on-dark el-wordmark--logo" aria-label="Elyaro Energy">Elyaro</span></div>
+  <nav class="el-sidebar__nav tabs" id="tabs" aria-label="Bölmələr">
+    <button type="button" class="tab el-nav-item active" data-view="upload" title="Data" aria-label="Data"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4m-4.5 4.5L12 4l4.5 4.5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg><span class="el-nav-item__label">Data</span></button>
+    <button type="button" class="tab el-nav-item" data-view="overview" title="İdarəetmə paneli" aria-label="İdarəetmə paneli" disabled><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v8H4zM14 4h6v5h-6zM14 13h6v7h-6zM4 16h6v4H4z"/></svg><span class="el-nav-item__label">İdarəetmə paneli</span></button>
+    <button type="button" class="tab el-nav-item" data-view="building" title="3D Model" aria-label="3D Model" disabled><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3zM4 7.5 12 12l8-4.5M12 12v9"/></svg><span class="el-nav-item__label">3D Model</span></button>
+    <button type="button" class="tab el-nav-item" data-view="calendar" title="Təqvim" aria-label="Təqvim" disabled><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6zM4 10h16M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/></svg><span class="el-nav-item__label">Təqvim</span></button>
+    <button type="button" class="tab el-nav-item" data-view="alerts" title="Canlı xəbərdarlıq" aria-label="Canlı xəbərdarlıq" disabled><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 1 1 12 0v5l1.5 2h-15L6 16zM10 20.5a2 2 0 0 0 4 0"/></svg><span class="el-nav-item__label">Canlı xəbərdarlıq</span></button>
+    <button type="button" class="tab el-nav-item" data-view="results" title="Tapıntılar" aria-label="Tapıntılar" disabled><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span class="el-nav-item__label">Tapıntılar</span></button>
+    <button type="button" class="tab el-nav-item" data-view="charts" title="Analitika" aria-label="Analitika" disabled><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M11 20V5M17 20v-9M3 20h18"/></svg><span class="el-nav-item__label">Analitika</span></button>
+    <button type="button" class="tab el-nav-item" data-view="verification" title="Dəqiqlik və yoxlama" aria-label="Dəqiqlik və yoxlama" disabled><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6l-7-3zM9 12l2 2 4-4"/></svg><span class="el-nav-item__label">Dəqiqlik</span></button>
+    <button type="button" class="tab el-nav-item" data-view="integrations" title="İnteqrasiya" aria-label="İnteqrasiya"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v4"/></svg><span class="el-nav-item__label">İnteqrasiya</span></button>
+    <div class="el-sidebar__separator" role="separator"></div>
+    <button type="button" class="el-nav-item" id="intro-replay" title="Qısa girişi yenidən göstər (~30 s)" aria-label="Giriş" disabled><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM10 8.5v7l6-3.5-6-3.5z"/></svg><span class="el-nav-item__label">Giriş</span></button>
+    <button type="button" class="tab el-nav-item" data-view="example" title="Nümunə rəqəmsal əkiz" aria-label="Nümunə rəqəmsal əkiz"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M14 9h5a1 1 0 0 1 1 1v11M2 21h20M8 8h2M8 12h2M8 16h2"/></svg><span class="el-nav-item__label">Rəqəmsal əkiz</span><span class="el-nav-item__badge">Nümunə</span></button>
+    <button type="button" class="tab el-nav-item" data-view="settings" title="Parametrlər" aria-label="Parametrlər"><svg class="el-nav-item__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="el-nav-item__label">Parametrlər</span></button>
+  </nav>
+  <div class="el-sidebar__footer">
+    <div class="status-pill el-sidebar__status" id="status-pill" role="status">Data yüklənməyib</div>
+    <div class="el-user-chip" title="Theta komandası · Demo"><span class="el-user-chip__avatar" aria-hidden="true">TH</span><span class="el-user-chip__text"><b>Theta komandası</b><small>Demo</small></span></div>
+    <button type="button" class="el-nav-item el-sidebar__collapse" id="sidebar-toggle" aria-controls="app-sidebar" aria-expanded="true" title="Paneli yığ / aç ([)"><svg class="el-nav-item__icon el-sidebar__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="el-nav-item__label">Paneli yığ</span></button>
+  </div>
+</aside>
+
+<main>
+  <!-- 1. YÜKLƏMƏ VƏ AYARLAR -->
+  <section class="view active el-input-page" id="view-upload">
+    <header class="el-input-hero">
+      <p class="el-motto">Enerji itkisini sadəcə tapma. <b>Qarşısını al.</b></p>
+      <h1>Artıq enerji xərcinizi hesablayın</h1>
+      <p class="lead">Binanın saatlıq istehlak faylını yükləyin və ya sisteminizi qoşun. Elyaro normal istehlakı datadan öyrənir, artıq istehlakı tapır və manatla göstərir.</p>
+    </header>
+
+    <div class="el-input-grid">
+      <article class="el-card el-input-card" aria-labelledby="upload-card-title">
+        <h2 id="upload-card-title">Fayl yükləyin</h2>
+        <p class="muted">Tarix/saat, istehlak (kVt·saat), xarici temperatur; istəyə görə insan sayı və iş günü.</p>
+      <div class="dropzone" id="dataset-drop" data-required="true">
+        <div class="dropzone-empty">
+          <svg class="dropzone-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M28 6v10h10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 34V22m-5 5 5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <strong>Saatlıq istehlak faylı <span class="required">məcburi</span></strong>
+          <span class="muted small">Excel (.xlsx, .xls) və ya CSV · maksimum 30 MB</span>
+          <button type="button" class="btn primary" data-pick="dataset-input">Fayl seç</button>
+          <span class="muted small">və ya faylı bura sürüşdürüb buraxın</span>
+        </div>
+        <div class="dropzone-file" hidden>
+          <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9 14 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="file-meta"><div class="file-name" id="dataset-name"></div><div class="muted small" id="dataset-size"></div></div>
+          <button type="button" class="btn small" data-pick="dataset-input">Dəyiş</button>
+          <button type="button" class="btn small danger" data-clear="dataset">Sil</button>
+        </div>
+        <div class="dropzone-error" id="dataset-error" role="alert"></div>
+        <input type="file" id="dataset-input" accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt" hidden>
+      </div>
+      </article>
+
+      <article class="el-card el-input-card" aria-labelledby="integration-card-title">
+        <h2 id="integration-card-title">Tətbiqinizi inteqrasiya edin</h2>
+        <p class="muted">Binanın idarəetmə sistemindən (BMS) data bir dəfəlik və ya gündəlik çəkilə bilər.</p>
+        <div class="el-integration-options" role="list">
+          <button type="button" class="el-integration-option" id="integration-file" role="listitem">
+            <b>BMS ixrac faylı</b><span>İstənilən BMS-dən CSV / Excel ixracı — sol tərəfdəki yükləmə ilə eyni yol</span>
+          </button>
+          <button type="button" class="el-integration-option" id="sample-button" role="listitem">
+            <b>Demo BMS <span class="el-chip el-chip--waiting">simulyasiya</span></b><span>Demo binanın sintetik datasını BMS-dən çəkilmiş kimi yükləyir və analiz edir</span>
+          </button>
+          <div class="el-integration-option is-disabled" role="listitem" aria-disabled="true">
+            <b>Canlı qoşulma <span class="el-chip el-chip--archive">tezliklə</span></b><span>Niagara, Desigo CC, Metasys və s. (REST / BACnet şlüzü) — pilot mərhələsində qoşulacaq</span>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <details class="el-card el-extra-data" id="extra-data">
+      <summary><span class="el-extra-data__plus" aria-hidden="true">+</span> Başqa data əlavə et <span class="muted small">avadanlıq faylı, digər fayllar, əl ilə daxil etmə</span></summary>
+      <div class="el-extra-grid">
+        <div>
+          <h3>Avadanlıq faylı</h3>
+      <div class="dropzone" id="equipment-drop">
+        <div class="dropzone-empty">
+          <svg class="dropzone-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="10" width="32" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M8 18h32M18 18v20M30 18v20" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
+          <strong>Avadanlıq faylı <span class="optional">istəyə görə</span></strong>
+          <span class="muted small">"Qrup adı + illik kVt·saat" sətirləri olan Excel/CSV — otaq adları və cihazlar buradan götürülür</span>
+          <button type="button" class="btn" data-pick="equipment-input">Fayl seç</button>
+          <span class="muted small">və ya faylı bura sürüşdürüb buraxın</span>
+        </div>
+        <div class="dropzone-file" hidden>
+          <svg class="file-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9 14 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <div class="file-meta"><div class="file-name" id="equipment-name"></div><div class="muted small" id="equipment-size"></div></div>
+          <button type="button" class="btn small" data-pick="equipment-input">Dəyiş</button>
+          <button type="button" class="btn small danger" data-clear="equipment">Sil</button>
+        </div>
+        <div class="dropzone-error" id="equipment-error" role="alert"></div>
+        <input type="file" id="equipment-input" accept=".xlsx,.xlsm,.xls,.csv,.tsv,.txt" hidden>
+      </div>
+        </div>
+        <div>
+          <h3>Digər fayllar</h3>
+          <div class="dropzone el-other-drop" id="other-drop">
+            <div class="dropzone-empty">
+              <strong>Plan, cihaz siyahısı, sənəd</strong>
+              <span class="muted small">Yalnız siyahıya alınır — analizə hələ qoşulmur</span>
+              <button type="button" class="btn" id="other-pick">Fayl seç</button>
+            </div>
+            <input type="file" id="other-input" multiple hidden>
+          </div>
+          <ul class="el-other-list" id="other-list"></ul>
+        </div>
+        <div class="el-manual">
+          <h3>Əl ilə daxil et</h3>
+          <form class="el-manual-form" id="manual-form" novalidate>
+            <label>Ad<input class="el-input" name="name" maxlength="80" required placeholder="məs. Mətbəx çilleri"></label>
+            <label>Növ<select class="el-select" name="category" required>
+              <option value="chiller">Çiller</option><option value="ahu">AHU / ventilyasiya</option><option value="split_ac">Kondisioner (split)</option>
+              <option value="vrf">VRF</option><option value="fan_coil">Fan-coil</option><option value="boiler">Qazan</option><option value="pump">Nasos</option>
+              <option value="electric_heater">Elektrik qızdırıcı</option><option value="water_heater">Su qızdırıcısı</option><option value="jet_fan">Parkinq ventilyatoru</option>
+              <option value="lift">Lift</option><option value="server_rack">Server</option><option value="ups">UPS</option><option value="lighting">İşıqlandırma</option>
+              <option value="pc">Kompüterlər</option><option value="kitchen">Mətbəx avadanlığı</option><option value="system">Sistem</option><option value="other">Digər</option>
+            </select></label>
+            <label>Mərtəbə<input class="el-input" name="floor" type="number" min="1" max="40" step="1" placeholder="—"></label>
+            <label>Güc, kW<input class="el-input" name="rated_kw" type="number" min="0" max="10000" step="0.1" required></label>
+            <label>Saat/gün<input class="el-input" name="hours_per_day" type="number" min="0" max="24" step="0.5" required></label>
+            <label class="el-manual-form__note">Qeyd<input class="el-input" name="note" maxlength="200"></label>
+            <button type="submit" class="el-button el-button--secondary">Əlavə et</button>
+          </form>
+          <p class="el-manual-error" id="manual-error" role="alert"></p>
+          <ul class="el-manual-list" id="manual-list"></ul>
+          <p class="muted small">Qeydlər brauzerdə yadda qalır və analizlə birlikdə göndərilir. Avadanlıq qruplarına bağlanması hazırlanır — hələ hesablamanı dəyişmir.</p>
+        </div>
+      </div>
+    </details>
+
+    <div class="el-input-actions">
+      <button class="el-button el-button--primary" id="analyze-button" disabled title="Əvvəlcə saatlıq istehlak faylını seçin">Analiz et</button>
+    </div>
+
+    <div class="analysis-progress el-loading" id="analysis-progress" hidden>
+      <svg class="el-loading__building" viewBox="0 0 240 150" aria-hidden="true">
+        <defs><linearGradient id="loading-current" x1="0" x2="1"><stop offset="0" stop-color="#A6FF3F"/><stop offset="1" stop-color="#00D1A3"/></linearGradient></defs>
+        <rect x="70" y="18" width="100" height="124" rx="4" class="el-loading__outline"/>
+        <path d="M70 49h100M70 80h100M70 111h100" class="el-loading__slab"/>
+        <path d="M8 142h62M170 142h62" class="el-loading__ground"/>
+        <path id="loading-wire" d="M8 128h40v-94h22m0 31h-22m0 31h22m-22 31h22" class="el-loading__wire"/>
+        <path d="M8 128h40v-94h22m0 31h-22m0 31h22m-22 31h22" class="el-loading__pulse" pathLength="100"/>
+        <g class="el-loading__floors"><rect x="80" y="26" width="80" height="16" rx="2"/><rect x="80" y="57" width="80" height="16" rx="2"/><rect x="80" y="88" width="80" height="16" rx="2"/><rect x="80" y="119" width="80" height="16" rx="2"/></g>
+      </svg>
+      <div class="el-loading__body">
+        <div class="progress-head"><b id="progress-label">Analiz gedir…</b><span class="muted small" id="progress-time"></span></div>
+        <div class="progress-bar"><div id="progress-fill"></div></div>
+        <ol class="progress-steps el-loading__steps" id="progress-steps">
+          <li>Oxunur</li><li>Normal hesablanır</li><li>Anomaliyalar</li><li>Hazırdır</li>
+        </ol>
+      </div>
+    </div>
+    <div class="message" id="upload-message"></div>
+    <section class="el-card column-picker" id="column-picker" hidden></section>
+
+    <details class="el-card el-advanced" id="advanced-settings">
+      <summary>Ətraflı parametrlər <span class="muted small">həddlər, tarif, sütun uyğunlaşdırması</span></summary>
+      <p class="muted small">Bütün həddlər və fərziyyələr redaktə olunur və brauzerdə yadda saxlanılır. Dəyişikliklər növbəti analizdə tətbiq olunur.</p>
+      <div id="settings-form"></div>
+      <button class="btn" id="reset-settings-button">Ayarları defolta qaytar</button>
+    </details>
+  </section>
+
+  <!-- 2. ÜMUMİ BAXIŞ -->
+  <section class="view" id="view-overview">
+    <div class="overview-badges" id="overview-model-badge"></div>
+    <!-- elyaro yuxarı hissə: KPI kartları, aylıq qrafik, səmərəlilik, tövsiyə (real analiz rəqəmləri) -->
+    <div class="el-kpi-row" id="overview-kpis"></div>
+    <section class="el-card el-save" id="overview-savings" hidden></section>
+    <div class="el-overview-grid">
+      <section class="el-card el-monthly" aria-labelledby="monthly-title">
+        <div class="el-monthly__head">
+          <h3 class="el-card__title" id="monthly-title">Enerji istehlakı (aylıq)</h3>
+          <div class="el-legend" aria-hidden="true">
+            <span><i class="el-legend-swatch" style="--swatch:var(--chart-actual)"></i>Faktiki</span>
+            <span><i class="el-legend-swatch el-legend-swatch--dashed" style="--swatch:var(--chart-forecast)"></i>Normal (model)</span>
+          </div>
+        </div>
+        <div class="el-monthly__chart" id="monthly-chart"><div class="el-chart-tooltip" id="monthly-tooltip" role="status" hidden></div></div>
+        <details class="el-monthly__table">
+          <summary>Cədvəl kimi göstər</summary>
+          <table><thead><tr><th scope="col">Ay</th><th scope="col">Faktiki, kVt·saat</th><th scope="col">Normal, kVt·saat</th><th scope="col">Fərq</th></tr></thead><tbody id="monthly-table-body"></tbody></table>
+        </details>
+      </section>
+      <section class="el-card el-donut-card" id="overview-donut" aria-label="Enerji səmərəliliyi"></section>
+      <section class="el-recommendation" id="overview-recommendation" aria-label="Tövsiyə" hidden></section>
+    </div>
+    <section class="el-card el-manual-summary" id="overview-manual" aria-label="Əl ilə daxil edilən data" hidden></section>
+    <div class="overview-numbers" id="overview-numbers" hidden></div>
+    <div class="card">
+      <div class="chart-header">
+        <div><h3 style="margin:0">İl boyu hər saat: binanın istehlakı normadan nə qədər fərqlənir?</h3>
+          <p class="muted small" style="margin:4px 0 0">Hər sütun bir gündür, hər sətir bir saat. Qırmızı = maşın öyrənməsi modelinin (ikinci yoxlama) gözlədiyindən çox, mavi = az. Uzun qırmızı zolaqlar israf dövrləri ilə üst-üstə düşür (yuxarıda T nömrələri).</p></div>
+        <div class="segmented-light" id="heatmap-mode"><button data-mode="deviation" class="on">Normadan sapma</button><button data-mode="consumption">İstehlak</button></div>
+      </div>
+      <div class="heatmap-wrap"><canvas id="heatmap-canvas" aria-label="Gün və saat üzrə istilik xəritəsi"></canvas><div class="heatmap-tooltip" id="heatmap-tooltip"></div></div>
+      <div class="heatmap-legend" id="heatmap-legend"></div>
+    </div>
+    <div class="card">
+      <div class="chart-header">
+        <div><h3 style="margin:0">Faktiki istehlak və ML proqnozu (gündəlik)</h3>
+          <p class="muted small" style="margin:4px 0 0">Göy qırıq xətt — model bu hava və bu gün üçün normal nə gözləyirdi. Qırmızı sahə — artıq istehlak, yuxarıda qırmızı xətt olan zolaq — israf dövrü.</p></div>
+        <div class="legend-row"><span><i style="--swatch:var(--chart-actual)"></i>Faktiki</span><span><i class="dashed" style="--swatch:var(--chart-forecast)"></i>ML proqnozu</span><span><i class="area"></i>Artıq istehlak</span><span><i class="band"></i>İsraf dövrü</span></div>
+      </div>
+      <div class="chart-box tall"><canvas id="forecast-chart" aria-label="Faktiki və ML proqnozu"></canvas></div>
+    </div>
+    <h2 style="margin:22px 0 4px">Hər israf dövrünün hekayəsi</h2>
+    <p class="lead">Nə baş verib, nə vaxt, niyə belə düşünürük, nə etmək lazımdır və nə qədər qənaət olunur. Səbəb ölçmə deyil — data əsasında əsaslandırılmış fərziyyədir.</p>
+    <div class="story-grid" id="story-grid"></div>
+    <div class="card" style="margin-top:18px"><h3>Maşın öyrənməsi yoxlaması necə işləyir</h3><div id="ml-details"></div></div>
+  </section>
+
+  <!-- 5. TAPINTILAR CƏDVƏLİ -->
+  <section class="view" id="view-results">
+    <div class="chart-header">
+      <div>
+        <h2>Tapıntılar</h2>
+        <p class="lead" id="results-lead" style="margin-bottom:12px"></p>
+      </div>
+      <div class="btn-row" id="download-buttons"></div>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div class="card">
+      <div class="chart-header">
+        <h3 style="margin:0">Tapıntılar cədvəli (tapşırıq formatı + ətraflı məlumat)</h3>
+        <span class="muted small">Sətrə klikləyin: sübut, avadanlıq yoxlaması, tədbir və xəbərdarlıq nəticəsi açılır</span>
+      </div>
+      <div class="table-scroll"><table class="data" id="findings-table"></table></div>
+    </div>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card"><h3>Metod və həddlər</h3><div id="method-card" class="small"></div></div>
+      <div class="card"><h3>Data keyfiyyəti</h3><div id="quality-card" class="small"></div></div>
+    </div>
+  </section>
+
+  <!-- 3. QRAFİKLƏR -->
+  <section class="view" id="view-charts">
+    <div class="card">
+      <div class="chart-header">
+        <h3 style="margin:0">Gündəlik istehlak: faktiki və normal (baza xətti), anomaliya dövrləri</h3>
+        <div class="legend-row">
+          <span><i style="--swatch:var(--chart-actual)"></i>Faktiki</span>
+          <span><i class="dashed" style="--swatch:var(--chart-forecast)"></i>Normal (baza xətti)</span>
+          <span><i class="band"></i>Anomaliya dövrü</span>
+        </div>
+      </div>
+      <div class="chart-box tall"><canvas id="daily-chart" aria-label="Gündəlik faktiki və normal istehlak"></canvas></div>
+      <div class="chart-box short" style="margin-top:8px"><canvas id="temperature-chart" aria-label="Gündəlik orta temperatur"></canvas></div>
+      <p class="muted small">Gündəlik orta xarici temperatur ayrıca qrafikdədir (iki şkala bir qrafikdə göstərilmir). Normal = eyni gün növü, saat və temperatur aralığında anomaliyasız saatların medianı.</p>
+    </div>
+    <div class="card">
+      <div class="chart-header">
+        <h3 style="margin:0" id="detail-title">Tapıntı üzrə saatlıq görünüş</h3>
+        <div class="legend-row">
+          <span><i style="--swatch:var(--chart-actual)"></i>Faktiki</span>
+          <span><i class="dashed" style="--swatch:var(--chart-forecast)"></i>Normal</span>
+          <span><i class="dotted" style="--swatch:var(--color-normal-600)"></i>Hədəf (boş bina səviyyəsi)</span>
+          <span><i class="band"></i>Tapıntı dövrü</span>
+        </div>
+      </div>
+      <div class="chip-list" id="finding-chips" style="margin-bottom:10px"></div>
+      <div class="chart-box tall"><canvas id="detail-chart" aria-label="Seçilmiş tapıntı üzrə saatlıq istehlak"></canvas></div>
+      <p class="muted small" id="detail-caption"></p>
+    </div>
+  </section>
+
+  <!-- 4. 3D BİNA -->
+  <section class="view view-building" id="view-building">
+    <iframe class="building-frame" id="building-frame" src="./twin.html" title="3D bina rəqəmsal əkizi" allow="fullscreen"></iframe>
+    <a class="fullscreen-link" href="./twin.html" target="_blank" rel="noopener">Tam ekranda aç ↗</a>
+  </section>
+
+  <!-- İNTEQRASİYA (integrations.js) -->
+  <section class="view" id="view-integrations">
+    <div class="el-int-header"><h1>İnteqrasiya</h1><span class="el-chip" id="integration-summary" role="status">Yoxlanılır…</span></div>
+    <p class="el-int-lead">Artıq enerji sərfiyyatı aşkarlananda bildiriş avtomatik gəlsin. Bir və ya bir neçə kanalı qoşun.</p>
+    <div class="el-int-grid" id="integration-cards"></div>
+    <ol class="el-int-flow">
+      <li>Kanalı qoşun və sınaq mesajını alın</li>
+      <li>Canlı monitor hər saatı normal istehlakla müqayisə edir</li>
+      <li>Davamlı artım olanda səbəb və tədbirlə bildiriş gəlir</li>
+    </ol>
+    <section class="el-card el-flow" aria-labelledby="flow-title">
+      <h2 id="flow-title" style="margin:0">BMS inteqrasiyası: gələcək tətbiq sxemi</h2>
+      <ol>
+        <li><b>BMS, ağıllı sayğac, sensorlar</b><small>Real vaxt məlumatları</small><span class="el-chip el-chip--waiting">gələcək mərhələ</span></li>
+        <li><b>Elyaro AI (Team Theta)</b><small>Enerji istehlakının analizi</small><span class="el-chip el-chip--normal">hazırdır (fayl və API)</span></li>
+        <li><b>Anomaliyanın aşkarlanması</b><small>Səbəb və yoxlama tövsiyəsi, bildiriş</small><span class="el-chip el-chip--normal">hazırdır</span></li>
+        <li><b>Enerji meneceri / SAP PM</b><small>Texniki yoxlama və tədbir</small><span class="el-chip el-chip--waiting">webhook ilə qoşula bilər</span></li>
+        <li><b>Qənaətin təsdiqlənməsi</b><small>Enerji, maliyyə, CO₂</small><span class="el-chip el-chip--normal">üsul hazırdır</span></li>
+      </ol>
+      <p class="muted small">İlkin mərhələdə sistem yalnız monitorinq və tövsiyə verir. Avadanlığın avtomatik idarə edilməsi təhlükəsizlik və rahatlıq tələbləri yoxlanıldıqdan sonra nəzərdə tutulur. Sayğac şlüzü hazırda <code>POST /api/alerts/check</code> ilə saatlıq ölçü göndərə bilər.</p>
+    </section>
+  </section>
+  <div class="day-modal el-int-modal" id="integration-modal" hidden>
+    <div class="el-int-modal__panel" id="integration-panel" role="dialog" aria-modal="true" aria-labelledby="integration-title"></div>
+  </div>
+  <!-- DƏQİQLİK VƏ İKİNCİ MODEL (insights.js) -->
+  <section class="view" id="view-verification">
+    <h2>Dəqiqlik və yoxlama</h2>
+    <p class="lead">Nəticəyə nə qədər güvənmək olar: hansı model əsasdır, ikinci model nə deyir və xəta göstəriciləri.</p>
+    <div id="verification-body"></div>
+  </section>
+  <!-- 5. CANLI XƏBƏRDARLIQ -->
+  <section class="view" id="view-alerts">
+    <h2>İnnovativ ideya: "Enerji Əkizi" — baza xəttindən sapmanı real vaxtda izləyən xəbərdarlıq sistemi</h2>
+    <p class="lead">Problem ondadır ki, israf həftələrlə davam edir və aylıq hesabda gec görünür. Sistem binanın öz tarixindən "bu saatda, bu havada, bu gün növündə nə qədər yanmalı idi" sualının cavabını bilir və hər saat sayğac göstəricisini bununla müqayisə edir. Davamlı sapma yaranan kimi səbəbi (avadanlıq), tədbiri və hər gün gecikmənin manatla qiymətini mühəndisə göndərir. Yeni avadanlıq lazım deyil: mövcud sayğac + temperatur + iş təqvimi kifayətdir, ona görə istənilən dövlət binasına köçürülür.</p>
+    <div class="steps">
+      <div class="step"><span class="step-number">1</span><b>Öyrənir</b><p>Keçmiş il datasından anomaliyalar çıxarılmaqla baza xətti: gün növü × saat × temperatur aralığı.</p></div>
+      <div class="step"><span class="step-number">2</span><b>Müqayisə edir</b><p>Hər saat: faktiki − hədəf. Boş binada hədəf iş gününün gecə səviyyəsidir (növbətçi rejimi).</p></div>
+      <div class="step"><span class="step-number">3</span><b>Yığır (CUSUM)</b><p>Kiçik tək sapma xəbərdarlıq yaratmır; sapmalar yığılır və davamlı (və ya çox böyük) artım həddi keçəndə siqnal verilir. Hədd təmiz günlərdə yalançı xəbərdarlıq verməyəcək şəkildə seçilib.</p></div>
+      <div class="step"><span class="step-number">4</span><b>Ünvanlayır</b><p>Temperatur və günün hissəsinə görə ehtimal olunan avadanlıq, tədbir və "gecikmənin gündəlik qiyməti" (kVt·saat, AZN).</p></div>
+    </div>
+    <div class="kpis" id="alert-kpis"></div>
+    <div class="card el-manual">
+      <h3 style="margin:0">Canlı demo: yeni ölçü gəldi <span class="el-chip el-chip--waiting">şərti demo data</span></h3>
+      <p class="muted small">Sayğacdan yeni saat gələndə sistem onu həmin saatın gözlənilən yükü ilə dərhal müqayisə edir. Kiçik sapma izlənir və yığılır; çox böyük və ya davamlı artım xəbərdarlıq verir (qoşulu kanallara bildiriş gedir). Kondisioner və ventilyasiya təmiz havanı saxlamaqla idarə olunmalıdır.</p>
+      <div class="el-manual__row">
+        <label>Tarix<input type="date" id="manual-date"></label>
+        <label>Saat<input type="number" id="manual-hour" class="is-small" min="0" max="23" value="14"></label>
+        <label>Xarici temperatur, °C<input type="number" id="manual-temperature" step="0.1"></label>
+        <label>Faktiki yük, kVt<input type="number" id="manual-load" min="0" step="1"></label>
+        <button type="button" class="btn primary" id="manual-send">Ölçünü göndər</button>
+        <button type="button" class="btn" id="manual-preset">Bazar günü nümunəsi (+60%)</button>
+        <button type="button" class="btn" id="manual-reset">Sıfırla</button>
+      </div>
+      <div class="table-scroll"><table class="data"><thead><tr><th>Vaxt</th><th style="text-align:right">Gözlənilən</th><th style="text-align:right">Faktiki</th><th style="text-align:right">Fərq</th><th>Vəziyyət</th><th>Tövsiyə</th></tr></thead><tbody id="manual-log"></tbody></table></div>
+    </div>
+    <div class="card">
+      <div class="chart-header">
+        <h3 style="margin:0"><span class="live-dot" id="live-dot"></span>Canlı axın simulyasiyası (datanın saatlıq dəyərləri API-yə ardıcıl göndərilir: <code>POST /api/alerts/check</code>)</h3>
+        <div class="btn-row">
+          <label class="field" style="width:150px">Başlanğıc tarixi<input type="date" id="stream-start"></label>
+          <label class="field" style="width:150px">Sürət<select id="stream-speed">
+            <option value="6">6 saat / san</option>
+            <option value="24" selected>1 gün / san</option>
+            <option value="72">3 gün / san</option>
+          </select></label>
+          <button class="btn primary" id="stream-play">▶ Başlat</button>
+          <button class="btn" id="stream-reset">Sıfırla</button>
+        </div>
+      </div>
+      <div class="el-int-livebar" id="stream-notify"></div>
+      <div class="chip-list" id="stream-presets" style="margin-bottom:10px"></div>
+      <div class="legend-row" style="margin-bottom:6px">
+        <span><i style="--swatch:var(--chart-actual)"></i>Faktiki</span>
+        <span><i class="dashed" style="--swatch:var(--chart-forecast)"></i>Hədəf</span>
+        <span><i class="band"></i>Xəbərdarlıq saatı</span>
+        <span><i style="--swatch:var(--chart-anomaly)"></i>CUSUM yığımı</span>
+        <span><i class="dashed" style="--swatch:var(--chart-actual)"></i>Xəbərdarlıq həddi</span>
+      </div>
+      <div class="chart-box"><canvas id="stream-chart" aria-label="Canlı axın: faktiki və hədəf istehlak"></canvas></div>
+      <div class="chart-box short"><canvas id="cusum-chart" aria-label="CUSUM yığımı və hədd"></canvas></div>
+    </div>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card"><h3>Xəbərdarlıqlar</h3><div class="alert-feed" id="alert-feed"><div class="empty-state">Axını başladın — xəbərdarlıqlar burada görünəcək.</div></div></div>
+      <div class="card"><h3>Tarixi replay: sistem analiz dövründə nə qədər israfın qarşısını alardı?</h3><div class="table-scroll"><table class="data" id="replay-table"></table></div>
+        <p class="muted small" id="replay-note"></p></div>
+    </div>
+  </section>
+  <!-- İXRAC PƏNCƏRƏSİ (W1-8) -->
+  <div class="day-modal el-export-modal" id="export-modal" hidden>
+    <div class="day-modal__panel el-export" role="dialog" aria-modal="true" aria-labelledby="export-title">
+      <header class="day-modal__head"><div><p class="day-modal__eyebrow">Nəticəni yüklə</p><h2 id="export-title">İxrac</h2></div>
+        <button type="button" class="day-modal__close" data-close-export aria-label="Bağla">✕</button></header>
+      <form id="export-form" class="el-export__form">
+        <fieldset><legend>Format</legend>
+          <label class="el-option"><input type="radio" name="format" value="xlsx" checked><span><b>Excel (.xlsx)</b><small>başlıqlar Azərbaycan dilində</small></span></label>
+          <label class="el-option"><input type="radio" name="format" value="csv"><span><b>CSV</b><small>UTF-8, hər proqramda açılır</small></span></label></fieldset>
+        <fieldset><legend>Dövr</legend>
+          <label class="el-option"><input type="radio" name="granularity" value="hourly"><span><b>Saatlıq</b><small>hər saat bir sətir</small></span></label>
+          <label class="el-option"><input type="radio" name="granularity" value="daily" checked><span><b>Günlük</b><small>hər gün bir sətir</small></span></label>
+          <label class="el-option"><input type="radio" name="granularity" value="weekly"><span><b>Həftəlik</b><small>ISO həftəsi, B.e – B</small></span></label></fieldset>
+        <fieldset><legend>Hansı sətirlər</legend>
+          <label class="el-option"><input type="radio" name="scope" value="anomalies" checked><span><b>Yalnız israf dövrləri</b><small>anomaliya tarixləri və artıq kVt·saat</small></span></label>
+          <label class="el-option"><input type="radio" name="scope" value="all"><span><b>Hamısı</b><small>bütün dövr, normal günlər də</small></span></label></fieldset>
+      </form>
+      <p class="muted small">Sütunlar: faktiki, normal, fərq, israf dövründəki artıq (kVt·saat, %, AZN), israf saatları, temperatur, insan sayı. Vaxt — binanın yerli vaxtı (Bakı).</p>
+      <div class="el-export__actions"><button type="button" class="el-button el-button--secondary" data-close-export>Ləğv et</button><a class="el-button el-button--primary" id="export-download" download>Yüklə</a></div>
+    </div>
+  </div>
+  <!-- TƏQVİM (W1-7): hər il üçün 12 ay, hər gün bir xana -->
+  <section class="view" id="view-calendar">
+    <header class="cal-head">
+      <div><h2>Təqvim</h2><p class="muted" id="calendar-summary"></p></div>
+      <div class="cal-head__controls">
+        <label class="cal-year">İl <select class="el-select" id="calendar-year" aria-label="İl"></select></label>
+        <ul class="cal-legend" aria-label="Rəng izahı">
+          <li><i style="background:#D7F5E8"></i>normal</li>
+          <li><i style="background:#F49B9B"></i>&lt;10%</li>
+          <li><i style="background:#EE6A6A"></i>10–25%</li>
+          <li><i style="background:#D94343"></i>25–50%</li>
+          <li><i style="background:#C81E1E"></i>&gt;50% normadan yuxarı</li>
+          <li class="cal-legend__watch"><i></i>diqqət (tapıntısız)</li>
+          <li class="cal-legend__event"><i></i>tədbir</li>
+        </ul>
+      </div>
+    </header>
+    <p class="muted small cal-note">Qırmızı = analizin israf dövrünə düşən gün (xanada "+%" normadan artıq). Günə klikləyin: saatlıq qrafik, səbəb və məbləğ.</p>
+    <div class="cal-grid" id="calendar-grid"></div>
+    <details class="el-card cal-table"><summary>Cədvəl kimi göstər (normadan yuxarı günlər)</summary>
+      <table class="el-manual-summary__table"><thead><tr><th scope="col">Tarix</th><th scope="col">Faktiki, kVt·saat</th><th scope="col">Normal</th><th scope="col">Fərq</th><th scope="col">Tapıntı</th></tr></thead><tbody id="calendar-table-body"></tbody></table>
+    </details>
+    <div class="cal-tooltip" id="calendar-tooltip" role="tooltip" hidden></div>
+    <div class="day-modal" id="day-modal" hidden><div class="day-modal__panel" role="dialog" aria-modal="true" aria-labelledby="day-modal-title" id="day-modal-body"></div></div>
+  </section>
+  <!-- PARAMETRLƏR: effektlər və performans (3D əkizlə eyni yaddaş açarı) -->
+  <section class="view" id="view-settings">
+    <div class="el-card el-settings-page">
+      <h2>Parametrlər</h2>
+      <p class="lead">Zəif kompüterdə hərəkət və effektləri ayrıca söndürün. Seçim yadda qalır və 3D binaya dərhal tətbiq olunur.</p>
+      <div id="app-settings"></div>
+    </div>
+  </section>
+
+  <!-- NÜMUNƏ RƏQƏMSAL ƏKİZ (Plan §2.1): BMS qoşulsaydı nə görərdik. Simulyasiya + diaqnostika: scripts/generate_example_twin.py;
+       ekran: example-twin.html (iframe yalnız bölmə açılanda yüklənir, app.js showView) -->
+  <section class="view view-building view-example" id="view-example">
+    <iframe class="building-frame" id="example-frame" data-src="./example-twin.html" title="Nümunə rəqəmsal əkiz (simulyasiya)" allow="fullscreen"></iframe>
+  </section>
+</main>
+
+<!-- W1-9: AI köməkçi (assistant.js) -->
+<button type="button" class="el-assistant-fab" id="assistant-fab" aria-controls="assistant-panel" aria-expanded="false" aria-label="AI köməkçini aç">
+  <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>
+</button>
+<aside class="el-assistant" id="assistant-panel" hidden aria-label="AI köməkçi">
+  <header class="el-assistant__head">
+    <div><h2>AI köməkçi</h2><p id="assistant-context" class="el-assistant__context"></p></div>
+    <button type="button" class="el-assistant__icon" id="assistant-close" aria-label="Bağla">×</button>
+  </header>
+  <div class="el-assistant__tools">
+    <button type="button" class="el-assistant__link" id="assistant-clear">Söhbəti təmizlə</button>
+    <button type="button" class="el-assistant__link" id="assistant-llm" aria-pressed="false" hidden>Groq AI: bağlı</button>
+  </div>
+  <ol class="el-assistant__messages" id="assistant-messages" aria-live="polite"></ol>
+  <div class="el-assistant__starters" id="assistant-starters"></div>
+  <form class="el-assistant__form" id="assistant-form">
+    <label class="el-visually-hidden" for="assistant-input">Sualınız</label>
+    <input id="assistant-input" type="text" maxlength="500" autocomplete="off" placeholder="Sualınızı yazın…">
+    <button type="submit" class="el-button el-button--primary">Göndər</button>
+  </form>
+</aside>
+
+<script type="module" src="./app.js"></script>
+</body>
+</html>
